@@ -2,6 +2,7 @@
 
 namespace Spatie\PersonalDataExport;
 
+use Illuminate\Support\Arr;
 use Illuminate\Support\Str;
 use Spatie\TemporaryDirectory\TemporaryDirectory;
 use ZipArchive;
@@ -65,13 +66,13 @@ class Zip
 
     public function add(string | array $files, string $rootPath): self
     {
-        foreach ($files as $file) {
+        foreach (Arr::wrap($files) as $file) {
             if (file_exists($file)) {
                 $nameInZip = Str::after($file, $rootPath.'/');
 
                 $this->zipFile->addFile($file, ltrim($nameInZip, DIRECTORY_SEPARATOR));
+                $this->fileCount++;
             }
-            $this->fileCount++;
         }
 
         return $this;
