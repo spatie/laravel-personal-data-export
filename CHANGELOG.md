@@ -2,6 +2,17 @@
 
 All notable changes to `personal-data-export` will be documented in this file
 
+## 4.3.4 - 2026-12-15
+
+### Fixed
+
+- Accept a single file path in `Zip::add()`, as its existing signature declares.
+- Ignore missing files when counting ZIP entries so `size()` returns zero when no files were added.
+
+Thanks to @mokshupadhyay for the fix and regression tests in #88.
+
+**Full Changelog**: https://github.com/spatie/laravel-personal-data-export/compare/4.3.3...4.3.4
+
 ## 4.3.3 - 2026-11-06
 
 ### Fixed
